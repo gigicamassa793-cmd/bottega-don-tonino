@@ -79,6 +79,12 @@ footer{background:#3c242a;color:#f4e9e8;padding:26px 18px;text-align:center;font
 .product-detail-content h2{font:25px/1.2 Georgia,serif;color:var(--wine);margin:7px 0 10px}
 .product-detail-content .desc{white-space:pre-line;overflow-wrap:anywhere}
 .product-detail-content .price-line{margin:14px 0}
+
+.product-detail-content .detail-extra{margin:14px 0;padding:12px 14px;background:#fbf7ef;border:1px solid var(--line);border-radius:10px}
+.product-detail-content .detail-extra[hidden]{display:none}
+.product-detail-content .detail-extra h3{font: bold 15px Arial,sans-serif;color:var(--wine);margin:0 0 6px}
+.product-detail-content .detail-extra p{margin:0;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere}
+
 .product-detail-content .primary{width:100%;margin-top:6px}
 .photo-wrap[data-detail],.product h3[data-detail]{cursor:pointer}
 .photo-wrap[data-detail]:focus,.product h3[data-detail]:focus{outline:2px solid var(--gold);outline-offset:2px}
@@ -138,6 +144,14 @@ footer{background:#3c242a;color:#f4e9e8;padding:26px 18px;text-align:center;font
    <h2 id="detailName"></h2>
    <p class="format" id="detailFormat"></p>
    <p class="desc" id="detailDescription"></p>
+   <section class="detail-extra" id="detailIngredientsBox" hidden>
+    <h3>Ingredienti</h3>
+    <p id="detailIngredients"></p>
+   </section>
+   <section class="detail-extra" id="detailAllergensBox" hidden>
+    <h3>Allergeni</h3>
+    <p id="detailAllergens"></p>
+   </section>
    <div class="price-line" id="detailPrice"></div>
    <button class="primary" id="detailAdd" type="button">Aggiungi al carrello</button>
   </div>
@@ -299,6 +313,12 @@ function openProductDetail(key){
  $('detailFormat').style.display=p.format?'':'none';
  $('detailDescription').textContent=p.description||'';
  $('detailDescription').style.display=p.description?'':'none';
+ const ingredients=String(p.ingredients||p.ingredienti||'').trim();
+ const allergens=String(p.allergens||p.allergeni||'').trim();
+ $('detailIngredients').textContent=ingredients;
+ $('detailIngredientsBox').hidden=!ingredients;
+ $('detailAllergens').textContent=allergens;
+ $('detailAllergensBox').hidden=!allergens;
  const price=Number(p.promo)>0?Number(p.promo):Number(p.price);
  $('detailPrice').innerHTML=`<span class="price">${euro(price)}</span>${Number(p.promo)>0?`<span class="old-price">${euro(p.price)}</span>`:''}`;
  $('detailAdd').dataset.add=String(p.code||p.row);
