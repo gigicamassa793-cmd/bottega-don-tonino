@@ -166,8 +166,8 @@ footer{background:#3c242a;color:#f4e9e8;padding:26px 18px;text-align:center;font
   <form class="customer-form" id="orderForm">
    <label>Nome e cognome *<input name="customerName" required autocomplete="name"></label>
    <label>Telefono *<input name="phone" required type="tel" autocomplete="tel"></label>
-   <label>Data preferita per il ritiro<input name="pickupDate" type="date" required></label>
-   <label>Orario preferito<input name="pickupTime" type="time" required></label>
+   <label>Data preferita per il ritiro<input id="pickupDate" name="pickupDate" type="date" required></label>
+   <label>Orario preciso per il ritiro<input id="pickupTime" name="pickupTime" type="time" step="60" required></label>
    <label>Note<textarea name="notes" placeholder="Eventuali indicazioni..."></textarea></label>
    <p class="fineprint">Pagamento in negozio al ritiro. La richiesta sarà confermata solo dopo la verifica di Don Tonino.</p>
    <button class="primary" type="submit" id="sendOrder">Invia richiesta e apri WhatsApp</button>
@@ -361,12 +361,42 @@ $('continueShopping').onclick=()=>{
  }
 };
 
+// Ritiro: solo martedì-sabato, 10:00-14:00 e 17:00-20:00.
+const pickupDateInput=$('pickupDate');
+const pickupTimeInput=$('pickupTime');
+const todayLocal=()=>{
+ const d=new Date();
+ const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
+ return `${y}-${m}-${day}`;
+};
+pickupDateInput.min=todayLocal();
+const isPickupDay=value=>{
+ if(!value)return false;
+ const [y,m,d]=value.split('-').map(Number);
+ const weekday=new Date(y,m-1,d).getDay();
+ return weekday>=2 && weekday<=6;
+};
+const isPickupTime=value=>value && ((value>='10:00'&&value<='14:00')||(value>='17:00'&&value<='20:00'));
+pickupDateInput.addEventListener('change',()=>{
+ if(pickupDateInput.value && !isPickupDay(pickupDateInput.value)){
+  alert('Il ritiro è disponibile solo dal martedì al sabato. Scegli un altro giorno.');
+  pickupDateInput.value='';
+ }
+});
+pickupTimeInput.addEventListener('change',()=>{
+ if(pickupTimeInput.value && !isPickupTime(pickupTimeInput.value)){
+  alert('Scegli un orario tra le 10:00 e le 14:00 oppure tra le 17:00 e le 20:00.');
+  pickupTimeInput.value='';
+ }
+});
 $('closeModal').onclick=()=>$('orderModal').classList.remove('open');
 $('orderModal').addEventListener('click',e=>{if(e.target===$('orderModal'))$('orderModal').classList.remove('open');});
 $('search').addEventListener('input',renderCatalog);
 $('orderForm').addEventListener('submit',e=>{
  e.preventDefault();
  if(!cartEntries().length){alert('Il carrello è vuoto.');return;}
+ if(!isPickupDay(pickupDateInput.value)){alert('Per il ritiro scegli un giorno dal martedì al sabato.');pickupDateInput.focus();return;}
+ if(!isPickupTime(pickupTimeInput.value)){alert('Per il ritiro scegli un orario tra le 10:00 e le 14:00 oppure tra le 17:00 e le 20:00.');pickupTimeInput.focus();return;}
  const formData=new FormData(e.currentTarget);
  const order={
   customerName:String(formData.get('customerName')||'').trim(),
