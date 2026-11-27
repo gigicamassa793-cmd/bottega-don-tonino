@@ -56,6 +56,9 @@ main{max-width:1320px;margin:auto;padding:25px 22px 55px}
 .qty button{width:26px;height:26px;border:1px solid var(--line);background:#fff;border-radius:6px;cursor:pointer}
 .total{display:flex;justify-content:space-between;font-weight:bold;font-size:17px;margin:15px 0}
 .primary:disabled{opacity:.65;cursor:wait}.primary{width:100%;padding:13px;background:var(--wine);color:#fff;font-weight:bold;border:0;border-radius:10px;cursor:pointer}
+.continue-shopping{width:100%;padding:12px;margin:0 0 9px;background:#fff;color:var(--wine);font-weight:bold;border:1px solid var(--wine);border-radius:10px;cursor:pointer}
+.continue-shopping:active{background:#fbf2f1;transform:translateY(1px)}
+
 .fineprint{font-size:11px;color:var(--muted);line-height:1.45}
 footer{background:#3c242a;color:#f4e9e8;padding:26px 18px;text-align:center;font-size:13px;line-height:1.7}
 .footer-brand{font:23px Georgia,serif;color:var(--gold)}
@@ -126,6 +129,7 @@ footer{background:#3c242a;color:#f4e9e8;padding:26px 18px;text-align:center;font
       <h2>Il tuo carrello</h2>
       <div class="cart-items" id="cartItems"><div class="cart-empty">Il carrello è vuoto.</div></div>
       <div class="total"><span>Totale prodotti</span><span id="cartTotal">€ 0,00</span></div>
+      <button class="continue-shopping" id="continueShopping" type="button">＋ Continua ad acquistare</button>
       <button class="primary" id="checkout">Procedi con l'ordine</button>
       <p class="fineprint">La richiesta non è una conferma d'ordine. Il negozio verificherà disponibilità, ritiro e totale definitivo.</p>
     </aside>
@@ -358,6 +362,13 @@ function updateCart(){
  $('cartItems').querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>changeQty(b.dataset.plus,1));
 }
 $('checkout').onclick=()=>{if(!cartEntries().length){alert('Il carrello è vuoto.');return;}$('orderModal').classList.add('open');};
+$('continueShopping').onclick=()=>{
+ const catalog=$('catalog');
+ if(catalog){
+  catalog.scrollIntoView({behavior:'smooth',block:'start'});
+ }
+};
+
 $('closeModal').onclick=()=>$('orderModal').classList.remove('open');
 $('orderModal').addEventListener('click',e=>{if(e.target===$('orderModal'))$('orderModal').classList.remove('open');});
 $('search').addEventListener('input',renderCatalog);
