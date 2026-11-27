@@ -117,6 +117,7 @@ footer{background:#3c242a;color:#f4e9e8;padding:26px 18px;text-align:center;font
     <h1>Benvenuti nella<br>Bottega di Don Tonino</h1>
     <p>Cerca, scegli e aggiungi al carrello</p>
   </div>
+  <div class="sector-list" id="sectors"></div>
   <div class="tools">
     <input id="search" type="search" placeholder="Cerca un prodotto..." autocomplete="off">
   </div>
@@ -235,6 +236,7 @@ function loadCatalog(){
     }
 
     products=data.products;
+    renderSectors(data.categories||[]);
     renderCatalog();
   };
 
@@ -252,6 +254,17 @@ function loadCatalog(){
   document.head.appendChild(script);
 }
 function showCatalogError(msg){$('catalog').innerHTML='<div class="status">'+esc(msg)+'</div>';}
+function renderSectors(categories){
+ $('sectors').innerHTML=categories.map(c=>{
+   const count=products.filter(p=>p.category===c).length;
+   return `<button class="sector" type="button" data-sector="${esc(c)}"><span class="sector-icon">${iconFor(c)}</span><span><strong>${esc(c)}</strong><small>${count} prodotti</small></span></button>`;
+ }).join('');
+ $('sectors').querySelectorAll('[data-sector]').forEach(b=>b.addEventListener('click',()=>{
+   activeCategory=activeCategory===b.dataset.sector?'':b.dataset.sector;
+   renderCatalog();
+   $('catalog').scrollIntoView({behavior:'smooth',block:'start'});
+ }));
+}
 function productCard(p,featured){
  const image=driveImage(p.photo);
  const price=Number(p.promo)>0?Number(p.promo):Number(p.price);
@@ -268,7 +281,7 @@ function productCard(p,featured){
 }
 function renderCatalog(){
  const query=$('search').value.trim().toLocaleLowerCase('it');
- const filtered=products.filter(p=>(!query||(p.name+' '+p.category+' '+(p.description||'')).toLocaleLowerCase('it').includes(query)));
+ const filtered=products.filter(p=>(!activeCategory||p.category===activeCategory)&&(!query||(p.name+' '+p.category+' '+(p.description||'')).toLocaleLowerCase('it').includes(query)));
  let html='';
  if(!query&&!activeCategory){
   const groups=new Map();
