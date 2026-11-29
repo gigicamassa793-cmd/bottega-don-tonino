@@ -136,6 +136,62 @@ footer{background:#3c242a;color:#f4e9e8;padding:26px 18px;text-align:center;font
  .desc{font-size:11px}
 }
 
+
+/* Settori compatti: griglia responsive invece di elenco verticale */
+.sector-list{
+  display:grid !important;
+  grid-template-columns:repeat(auto-fit,minmax(205px,1fr)) !important;
+  gap:10px !important;
+  margin:0 0 18px !important;
+  align-items:stretch;
+}
+.sector{
+  min-height:58px !important;
+  padding:8px 11px !important;
+  gap:10px !important;
+  border-radius:12px !important;
+  justify-content:flex-start;
+}
+.sector-icon{
+  width:42px !important;
+  height:42px !important;
+  flex:0 0 42px;
+  border-radius:11px !important;
+  font-size:23px !important;
+}
+.sector strong{font-size:14px !important;line-height:1.2}
+.sector small{font-size:11px !important;margin-top:3px !important}
+.sector[aria-pressed="true"],.sector.active{outline:2px solid var(--gold);outline-offset:1px}
+@media(max-width:700px){
+  .sector-list{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:8px !important}
+  .sector{min-height:54px !important;padding:7px 8px !important;gap:7px !important}
+  .sector-icon{width:36px !important;height:36px !important;flex-basis:36px;font-size:20px !important}
+  .sector strong{font-size:12px !important}
+  .sector small{font-size:10px !important}
+}
+/* Foto intere: mostrare tutto il prodotto senza ritagli */
+.photo-wrap{background:#F2E4C8 !important;padding:8px !important}
+.photo-wrap img{
+  inset:8px !important;
+  width:calc(100% - 16px) !important;
+  height:calc(100% - 16px) !important;
+  max-width:calc(100% - 16px) !important;
+  max-height:calc(100% - 16px) !important;
+  object-fit:contain !important;
+  object-position:center !important;
+}
+@media(max-width:700px){
+  .photo-wrap{padding:6px !important}
+  .photo-wrap img{
+    inset:6px !important;
+    width:calc(100% - 12px) !important;
+    height:calc(100% - 12px) !important;
+    max-width:calc(100% - 12px) !important;
+    max-height:calc(100% - 12px) !important;
+    object-fit:contain !important;
+  }
+}
+
 </style>
 </head>
 <body>
