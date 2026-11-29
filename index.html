@@ -214,7 +214,7 @@ footer{background:#3c242a;color:#f4e9e8;padding:26px 18px;text-align:center;font
  min-height:205px !important;
  flex:0 0 205px !important;
  padding:8px !important;
- background:var(--wine) !important;
+ background:#F8F2E7 !important;
  position:relative;
  overflow:hidden;
 }
@@ -275,7 +275,7 @@ footer{background:#3c242a;color:#f4e9e8;padding:26px 18px;text-align:center;font
 }
 @media(max-width:700px){
  .grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important;gap:9px !important}
- .photo-wrap{height:155px !important;min-height:155px !important;flex-basis:155px !important;padding:6px !important}
+ .photo-wrap{height:155px !important;min-height:155px !important;flex-basis:155px !important;padding:6px !important;background:#F8F2E7 !important}
  .photo-wrap img{inset:6px !important;width:calc(100% - 12px) !important;height:calc(100% - 12px) !important;max-width:calc(100% - 12px) !important;max-height:calc(100% - 12px) !important}
  .product-info{padding:9px !important}
  .product-info h3{font-size:14px !important}
@@ -284,6 +284,50 @@ footer{background:#3c242a;color:#f4e9e8;padding:26px 18px;text-align:center;font
  .product-info .add{font-size:12px !important;padding:9px 5px !important}
  .footer-contact{flex-direction:column;gap:9px}
  .footer-brand{font-size:22px}
+}
+
+
+/* Scheda prodotto beige uniforme con cornice delicata */
+.product{
+ background:#F8F2E7 !important;
+ color:#4B281C !important;
+ border:1px solid #D7B995 !important;
+ box-shadow:0 1px 3px rgba(92,55,28,.08);
+ border-radius:15px !important;
+ overflow:hidden;
+}
+.photo-wrap{
+ background:#F8F2E7 !important;
+ border:0 !important;
+}
+.product-info{
+ background:#F8F2E7 !important;
+ color:#4B281C !important;
+}
+.product-info .category{
+ color:#7B1E32 !important;
+}
+.product-info h3{
+ color:#4B281C !important;
+}
+.product-info .format,
+.product-info .desc{
+ color:#5B4032 !important;
+}
+.product-info .price{
+ color:#7B1E32 !important;
+}
+.product-info .old-price{
+ color:#806B5D !important;
+}
+.product-info .add{
+ background:#7B1E32 !important;
+ color:#FFF8EC !important;
+ border:1px solid #7B1E32 !important;
+ border-radius:9px !important;
+}
+.product-info .add:hover{
+ background:#5F1728 !important;
 }
 
 </style>
@@ -489,7 +533,6 @@ function productCard(p,featured){
   ${photo?`<div class="photo-wrap" data-detail="${esc(p.code||p.row)}" role="button" tabindex="0" aria-label="Apri dettagli ${esc(p.name)}">${photo}</div>`:''}
   <div class="product-info"><div class="category">${esc(p.category||'')}</div><h3 data-detail="${esc(p.code||p.row)}" role="button" tabindex="0">${esc(p.name)}</h3>
   ${p.format?`<p class="format">Formato: ${esc(p.format)}</p>`:''}
-  ${p.description?`<p class="desc">${esc(p.description)}</p>`:''}
   <div class="price-line"><span class="price">${euro(price)}</span>${Number(p.promo)>0?`<span class="old-price">${euro(p.price)}</span>`:''}</div>
   <button class="add" data-add="${esc(p.code||p.row)}">Aggiungi al carrello</button></div></article>`;
 }
