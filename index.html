@@ -31,7 +31,7 @@ main{max-width:1320px;margin:auto;padding:25px 22px 55px}
 .section-icon{width:47px;height:47px;display:grid;place-items:center;flex:0 0 47px;border-radius:14px;border:1px solid #ffffff55;background:#ffffff20;font-size:25px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;min-width:0}
 .product{background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;display:flex;flex-direction:column;min-width:0;width:100%;box-shadow:0 3px 10px #38251b0c}
-.photo-wrap{height:205px;min-height:205px;flex:0 0 205px;background:#E8D6B3;display:block;position:relative;padding:10px;overflow:hidden}
+.photo-wrap{height:205px;min-height:205px;flex:0 0 205px;background:#F2E4C8 !important;display:block;position:relative;padding:10px;overflow:hidden}
 .photo-wrap img{display:block;position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);max-width:calc(100% - 20px);max-height:calc(100% - 20px);object-fit:contain;object-position:center}
 .photo-placeholder{font-size:45px;color:#c8b9ac}
 .featured-badge{position:absolute;left:10px;top:10px;background:var(--wine);color:var(--gold);border:1px solid var(--gold);border-radius:5px;padding:5px 8px;font-size:10px;font-weight:bold}
@@ -76,7 +76,7 @@ footer{background:#3c242a;color:#f4e9e8;padding:26px 18px;text-align:center;font
 .product-detail-modal{z-index:60}
 .product-detail-card{position:relative;width:min(560px,100%);max-height:calc(100vh - 36px);overflow:auto;padding:18px}
 .product-detail-close{position:absolute;right:12px;top:12px;z-index:2;background:#fff;border:1px solid var(--line);width:38px;height:38px;border-radius:50%;font-size:26px;line-height:1;cursor:pointer}
-.product-detail-image{height:300px;background:#E8D6B3;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:16px}
+.product-detail-image{height:300px;background:#F2E4C8 !important;border-radius:10px;display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:16px}
 .product-detail-image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
 .product-detail-content{min-width:0}
 .product-detail-content h2{font:25px/1.2 Georgia,serif;color:var(--wine);margin:7px 0 10px}
@@ -269,10 +269,10 @@ function productCard(p,featured){
  const image=driveImage(p.photo);
  const price=Number(p.promo)>0?Number(p.promo):Number(p.price);
  const photo=image
- ? `<img src="${esc(image)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.style.display='none';this.parentNode.insertAdjacentHTML('beforeend','<span class=&quot;photo-placeholder&quot;>✦</span>')">`
- : '<span class="photo-placeholder">✦</span>';
+ ? `<img src="${esc(image)}" alt="${esc(p.name)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentNode.remove();">`
+ : '';
  return `<article class="product">
-  <div class="photo-wrap" data-detail="${esc(p.code||p.row)}" role="button" tabindex="0" aria-label="Apri dettagli ${esc(p.name)}">${photo}</div>
+  ${photo?`<div class="photo-wrap" data-detail="${esc(p.code||p.row)}" role="button" tabindex="0" aria-label="Apri dettagli ${esc(p.name)}">${photo}</div>`:''}
   <div class="product-info"><div class="category">${esc(p.category||'')}</div><h3 data-detail="${esc(p.code||p.row)}" role="button" tabindex="0">${esc(p.name)}</h3>
   ${p.format?`<p class="format">Formato: ${esc(p.format)}</p>`:''}
   ${p.description?`<p class="desc">${esc(p.description)}</p>`:''}
@@ -300,9 +300,10 @@ function findProduct(key){return products.find(p=>String(p.code||p.row)===String
 function openProductDetail(key){
  const p=findProduct(key);if(!p)return;
  const image=driveImage(p.photo);
+ $('detailImage').style.display=image?'flex':'none';
  $('detailImage').innerHTML=image
-  ? `<img src="${esc(image)}" alt="${esc(p.name)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.style.display='none';">`
-  : '<span class="photo-placeholder">✦</span>';
+  ? `<img src="${esc(image)}" alt="${esc(p.name)}" referrerpolicy="no-referrer" onerror="this.onerror=null;this.parentNode.style.display='none';this.parentNode.innerHTML='';">`
+  : '';
  $('detailCategory').textContent=p.category||'';
  $('detailName').textContent=p.name||'';
  $('detailFormat').textContent=p.format?'Formato: '+p.format:'';
