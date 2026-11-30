@@ -330,6 +330,38 @@ footer{background:#3c242a;color:#f4e9e8;padding:26px 18px;text-align:center;font
  background:#5F1728 !important;
 }
 
+
+/* Forza la stessa palette beige anche su smartphone */
+@media screen and (max-width: 900px){
+  html body .product,
+  html body .product .product-info,
+  html body .product .photo-wrap{
+    background-color:#F8F2E7 !important;
+    background-image:none !important;
+    color:#4B281C !important;
+  }
+  html body .product{
+    border:1px solid #D7B995 !important;
+  }
+  html body .product .category,
+  html body .product .price{
+    color:#7B1E32 !important;
+  }
+  html body .product h3{
+    color:#4B281C !important;
+  }
+  html body .product .format,
+  html body .product .desc{
+    color:#5B4032 !important;
+  }
+  html body .product .add{
+    background-color:#7B1E32 !important;
+    background-image:none !important;
+    color:#FFF8EC !important;
+    border-color:#7B1E32 !important;
+  }
+}
+
 </style>
 </head>
 <body>
