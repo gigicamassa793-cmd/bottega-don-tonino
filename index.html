@@ -362,6 +362,64 @@ footer{background:#3c242a;color:#f4e9e8;padding:26px 18px;text-align:center;font
   }
 }
 
+
+/* Impedisce al browser mobile di trasformare automaticamente la pagina in tema scuro */
+:root{
+ color-scheme:only light !important;
+}
+html,body{
+ color-scheme:light !important;
+ background-color:#FBF7EF !important;
+ color:#302723 !important;
+}
+@media screen and (max-width: 900px){
+ html,body,body *{
+  forced-color-adjust:none !important;
+ }
+ html,body{
+  background:#FBF7EF !important;
+  color:#302723 !important;
+ }
+ body,main,.catalog-column,.layout,.feature-section{
+  background-color:#FBF7EF !important;
+  color:#302723 !important;
+ }
+ .cart-panel,.cart,.cart-box,.cart-content{
+  background:#FBF7EF !important;
+  color:#4B281C !important;
+  border-color:#D7B995 !important;
+ }
+ .cart-panel h2,.cart h2,.cart-box h2{
+  color:#4B281C !important;
+ }
+ .cart-panel p,.cart p,.cart-box p,.cart-content p{
+  color:#5B4032 !important;
+ }
+ .tools input,.tools select{
+  background:#FFFFFF !important;
+  color:#302723 !important;
+  border-color:#D7B995 !important;
+ }
+ .product,.product .product-info,.product .photo-wrap{
+  background:#F8F2E7 !important;
+  background-image:none !important;
+  color:#4B281C !important;
+  border-color:#D7B995 !important;
+ }
+ .product .category,.product .price{color:#7B1E32 !important}
+ .product h3{color:#4B281C !important}
+ .product .format,.product .desc{color:#5B4032 !important}
+ .product .add{
+  background:#7B1E32 !important;
+  color:#FFF8EC !important;
+  border-color:#7B1E32 !important;
+ }
+ .site-footer{
+  background:#3C1824 !important;
+  color:#F8EEE5 !important;
+ }
+}
+
 </style>
 </head>
 <body>
