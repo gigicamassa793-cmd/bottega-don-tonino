@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#702b3d">
-<title>Masseria di Don Tonino</title>
+<title>La Masseria di Don Tonino</title>
 <style>
 :root{--wine:#702b3d;--wine2:#8b394d;--gold:#d8b66a;--cream:#fbf7ef;--ink:#302723;--muted:#756b63;--line:#e9ded2;--white:#fff}
 *{box-sizing:border-box}
@@ -531,7 +531,7 @@ html,body{
 
 <main>
   <div class="welcome">
-    <h1>Benvenuti nella<br>Masseria di Don Tonino</h1>
+    <h1>Benvenuti a<br>La Masseria di Don Tonino</h1>
     <p>Cerca, scegli e aggiungi al carrello</p>
   </div>
   <div class="sector-list" id="sectors"></div>
@@ -552,7 +552,7 @@ html,body{
 </main>
 
 <footer class="site-footer">
- <div class="footer-brand">Masseria di Don Tonino</div>
+ <div class="footer-brand">La Masseria di Don Tonino</div>
  <div class="footer-contact">
   <a class="footer-link" href="https://www.google.com/maps/search/?api=1&amp;query=Via+Gabrio+Casati+14%2C+20093+Cologno+Monzese+MI" target="_blank" rel="noopener">
    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-7.2 8-13A8 8 0 1 0 4 9c0 5.8 8 13 8 13Z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="9" r="2.6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
@@ -668,7 +668,7 @@ html,body{
    <p class="fineprint" id="paymentNote">Il pagamento sarà effettuato in negozio al momento del ritiro. La richiesta sarà confermata dal negozio.</p>
 
    <label>Note aggiuntive<textarea name="notes" placeholder="Eventuali indicazioni..."></textarea></label>
-   <p class="fineprint">L'invio costituisce una richiesta d'ordine. Masseria di Don Tonino verificherà disponibilità, modalità di consegna, costi e pagamento e ti contatterà per la conferma.</p>
+   <p class="fineprint">L'invio costituisce una richiesta d'ordine. La Masseria di Don Tonino verificherà disponibilità, modalità di consegna, costi e pagamento e ti contatterà per la conferma.</p>
    <button class="primary" type="submit" id="sendOrder">Invia richiesta e apri WhatsApp</button>
   </form>
  </div>
@@ -927,8 +927,8 @@ function updatePaymentNote(){
  const method=paymentMethod.value,delivery=deliveryMethod.value;
  let note='';
  if(delivery!=='spedizione'&&method==='negozio') note='Pagamento in negozio al momento del ritiro/consegna, secondo gli accordi con il negozio.';
- else if(method==='paypal') note='Masseria di Don Tonino ti comunicherà l’indirizzo PayPal per effettuare il pagamento. Per la spedizione, il costo del trasporto sarà comunicato prima e dovrà essere approvato.';
- else if(method==='bonifico') note='Masseria di Don Tonino ti comunicherà gli estremi per il bonifico. Per la spedizione, l’evasione avverrà il giorno lavorativo successivo all’accredito.';
+ else if(method==='paypal') note='La Masseria di Don Tonino ti comunicherà l’indirizzo PayPal per effettuare il pagamento. Per la spedizione, il costo del trasporto sarà comunicato prima e dovrà essere approvato.';
+ else if(method==='bonifico') note='La Masseria di Don Tonino ti comunicherà gli estremi per il bonifico. Per la spedizione, l’evasione avverrà il giorno lavorativo successivo all’accredito.';
  else note='La richiesta sarà verificata e confermata dal negozio.';
  $('paymentNote').textContent=note;
 }
