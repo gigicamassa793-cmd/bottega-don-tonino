@@ -502,6 +502,16 @@ html,body{
   .brand-tagline{font-size:6.5px;letter-spacing:.1em}
 }
 
+
+.order-subsection{display:grid;gap:11px;padding:13px;background:#fbf7ef;border:1px solid #e9ded2;border-radius:11px}
+.order-subsection[hidden]{display:none}
+.shipping-terms{font-size:12px;line-height:1.5;color:#5b4032;background:#fff;border-left:3px solid #d8b66a;padding:11px 12px;border-radius:7px}
+.shipping-terms strong{display:block;color:#702b3d;margin:0 0 4px}
+.shipping-terms p{margin:0 0 9px}
+.shipping-terms p:last-child{margin-bottom:0}
+.customer-form select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.customer-form input:disabled,.customer-form select:disabled{background:#eee;color:#777}
+
 </style>
 </head>
 <body>
@@ -595,10 +605,71 @@ html,body{
   <form class="customer-form" id="orderForm">
    <label>Nome e cognome *<input name="customerName" required autocomplete="name"></label>
    <label>Telefono *<input name="phone" required type="tel" autocomplete="tel"></label>
-   <label>Data preferita per il ritiro<input id="pickupDate" name="pickupDate" type="date" required></label>
-   <label>Orario preciso per il ritiro<input id="pickupTime" name="pickupTime" type="time" step="60" required></label>
-   <label>Note<textarea name="notes" placeholder="Eventuali indicazioni..."></textarea></label>
-   <p class="fineprint">Pagamento in negozio al ritiro. La richiesta sarà confermata solo dopo la verifica di Don Tonino.</p>
+
+   <label>Modalità di consegna *
+    <select id="deliveryMethod" name="deliveryMethod" required>
+     <option value="negozio">Ritiro in negozio – gratuito</option>
+     <option value="diretta">Consegna diretta – € 5,00</option>
+     <option value="spedizione">Spedizione tramite corriere – costo da confermare</option>
+    </select>
+   </label>
+
+   <div id="localDeliveryFields" class="order-subsection">
+    <label id="deliveryCityLabel">Comune *</label>
+    <select id="deliveryCity" name="deliveryCity">
+     <option value="">Seleziona il comune</option>
+     <option>Cologno Monzese</option>
+     <option>Vimodrone</option>
+     <option>Sesto San Giovanni</option>
+     <option>Segrate</option>
+     <option>Cernusco sul Naviglio</option>
+    </select>
+    <label>Data preferita *
+     <input id="pickupDate" name="pickupDate" type="date">
+    </label>
+    <label>Orario preferito *
+     <input id="pickupTime" name="pickupTime" type="time" step="900">
+    </label>
+    <p class="fineprint" id="localDeliveryNote">Indica quando preferisci ritirare. Data e orario saranno verificati e confermati dal negozio.</p>
+   </div>
+
+   <div id="shippingFields" class="order-subsection" hidden>
+    <label>Indirizzo di spedizione *
+     <input id="shippingAddress" name="shippingAddress" autocomplete="street-address" placeholder="Via e numero civico">
+    </label>
+    <label>CAP *
+     <input id="shippingZip" name="shippingZip" inputmode="numeric" autocomplete="postal-code" maxlength="5">
+    </label>
+    <label>Comune *
+     <input id="shippingCity" name="shippingCity" autocomplete="address-level2">
+    </label>
+    <label>Provincia *
+     <input id="shippingProvince" name="shippingProvince" autocomplete="address-level1" maxlength="2" placeholder="Es. MI">
+    </label>
+    <label>Note per la consegna
+     <input id="shippingExtra" name="shippingExtra" placeholder="Scala, interno, citofono (facoltativo)">
+    </label>
+    <div class="shipping-terms">
+     <strong>Costi e tempi di spedizione</strong>
+     <p>Il costo viene calcolato in base al peso e al volume dei prodotti ordinati. Sarà comunicato e condiviso con te prima della spedizione e aggiunto all'importo dell'ordine solo dopo la tua approvazione.</p>
+     <strong>Tempi di evasione</strong>
+     <p>Gli ordini ricevuti dal lunedì al venerdì, festivi esclusi, entro le ore 12:00 vengono evasi il giorno lavorativo seguente. Gli ordini ricevuti il sabato e la domenica vengono evasi il lunedì successivo.</p>
+     <p>Questi tempi si applicano agli acquisti pagati con carta di credito o PayPal. In caso di bonifico bancario, l'evasione avviene il giorno successivo all'accredito.</p>
+    </div>
+   </div>
+
+   <label>Metodo di pagamento *
+    <select id="paymentMethod" name="paymentMethod" required>
+     <option value="negozio">Pagamento in negozio al ritiro</option>
+     <option value="carta">Carta di credito</option>
+     <option value="paypal">PayPal</option>
+     <option value="bonifico">Bonifico bancario</option>
+    </select>
+   </label>
+   <p class="fineprint" id="paymentNote">Il pagamento sarà effettuato in negozio al momento del ritiro. La richiesta sarà confermata dal negozio.</p>
+
+   <label>Note aggiuntive<textarea name="notes" placeholder="Eventuali indicazioni..."></textarea></label>
+   <p class="fineprint">L'invio costituisce una richiesta d'ordine. La Masseria di Don Tonino verificherà disponibilità, modalità di consegna, costi e pagamento e ti contatterà per la conferma.</p>
    <button class="primary" type="submit" id="sendOrder">Invia richiesta e apri WhatsApp</button>
   </form>
  </div>
@@ -804,6 +875,11 @@ $('continueShopping').onclick=()=>{
 // Ritiro: solo martedì-sabato, 10:00-14:00 e 17:00-20:00.
 const pickupDateInput=$('pickupDate');
 const pickupTimeInput=$('pickupTime');
+const deliveryMethod=$('deliveryMethod');
+const deliveryCity=$('deliveryCity');
+const localDeliveryFields=$('localDeliveryFields');
+const shippingFields=$('shippingFields');
+const paymentMethod=$('paymentMethod');
 const todayLocal=()=>{
  const d=new Date();
  const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');
@@ -817,30 +893,93 @@ const isPickupDay=value=>{
  return weekday>=2 && weekday<=6;
 };
 const isPickupTime=value=>value && ((value>='10:00'&&value<='14:00')||(value>='17:00'&&value<='20:00'));
+function updateDeliveryFields(){
+ const method=deliveryMethod.value;
+ const local=method==='negozio'||method==='diretta';
+ localDeliveryFields.hidden=!local;
+ shippingFields.hidden=method!=='spedizione';
+ deliveryCity.required=method==='diretta';
+ deliveryCity.disabled=method!=='diretta';
+ pickupDateInput.required=local;
+ pickupTimeInput.required=local;
+ ['shippingAddress','shippingZip','shippingCity','shippingProvince'].forEach(id=>{
+  const field=$(id);field.required=method==='spedizione';field.disabled=method!=='spedizione';
+ });
+ if(method==='negozio'){
+  $('deliveryCityLabel').hidden=true;
+  deliveryCity.value='';
+  $('localDeliveryNote').textContent='Indica quando preferisci ritirare. Il ritiro è disponibile dal martedì al sabato, dalle 10:00 alle 14:00 e dalle 17:00 alle 20:00. Data e orario saranno verificati e confermati dal negozio.';
+ }else if(method==='diretta'){
+  $('deliveryCityLabel').hidden=false;
+  $('localDeliveryNote').textContent='Consegna diretta al costo di € 5,00 nei comuni indicati. Data e orario richiesti saranno verificati e concordati dal negozio.';
+ }else{
+  $('deliveryCityLabel').hidden=true;
+ }
+ if(method==='spedizione'){
+  paymentMethod.value=paymentMethod.value==='negozio'?'carta':paymentMethod.value;
+  [...paymentMethod.options].find(o=>o.value==='negozio').disabled=true;
+ }else{
+  [...paymentMethod.options].find(o=>o.value==='negozio').disabled=false;
+  if(paymentMethod.value==='bonifico') paymentMethod.value='negozio';
+ }
+ updatePaymentNote();
+}
+function updatePaymentNote(){
+ const method=paymentMethod.value,delivery=deliveryMethod.value;
+ let note='';
+ if(delivery!=='spedizione'&&method==='negozio') note='Pagamento in negozio al momento del ritiro/consegna, secondo gli accordi con il negozio.';
+ else if(method==='carta'||method==='paypal') note='La Masseria ti comunicherà le modalità per completare il pagamento. Per la spedizione, il costo del trasporto sarà comunicato prima e dovrà essere approvato.';
+ else if(method==='bonifico') note='La Masseria ti comunicherà gli estremi per il bonifico. Per la spedizione, l’evasione avverrà il giorno lavorativo successivo all’accredito.';
+ else note='La richiesta sarà verificata e confermata dal negozio.';
+ $('paymentNote').textContent=note;
+}
+deliveryMethod.addEventListener('change',updateDeliveryFields);
+paymentMethod.addEventListener('change',updatePaymentNote);
 pickupDateInput.addEventListener('change',()=>{
- if(pickupDateInput.value && !isPickupDay(pickupDateInput.value)){
-  alert('Il ritiro è disponibile solo dal martedì al sabato. Scegli un altro giorno.');
+ if(deliveryMethod.value==='negozio' && pickupDateInput.value && !isPickupDay(pickupDateInput.value)){
+  alert('Il ritiro in negozio è disponibile solo dal martedì al sabato. Scegli un altro giorno.');
   pickupDateInput.value='';
  }
 });
 pickupTimeInput.addEventListener('change',()=>{
- if(pickupTimeInput.value && !isPickupTime(pickupTimeInput.value)){
-  alert('Scegli un orario tra le 10:00 e le 14:00 oppure tra le 17:00 e le 20:00.');
+ if(deliveryMethod.value==='negozio' && pickupTimeInput.value && !isPickupTime(pickupTimeInput.value)){
+  alert('Per il ritiro in negozio scegli un orario tra le 10:00 e le 14:00 oppure tra le 17:00 e le 20:00.');
   pickupTimeInput.value='';
  }
 });
+updateDeliveryFields();
 $('closeModal').onclick=()=>$('orderModal').classList.remove('open');
 $('orderModal').addEventListener('click',e=>{if(e.target===$('orderModal'))$('orderModal').classList.remove('open');});
 $('search').addEventListener('input',renderCatalog);
 $('orderForm').addEventListener('submit',e=>{
  e.preventDefault();
  if(!cartEntries().length){alert('Il carrello è vuoto.');return;}
- if(!isPickupDay(pickupDateInput.value)){alert('Per il ritiro scegli un giorno dal martedì al sabato.');pickupDateInput.focus();return;}
- if(!isPickupTime(pickupTimeInput.value)){alert('Per il ritiro scegli un orario tra le 10:00 e le 14:00 oppure tra le 17:00 e le 20:00.');pickupTimeInput.focus();return;}
+ const method=deliveryMethod.value;
+ if((method==='negozio'||method==='diretta') && !pickupDateInput.value){alert('Indica la data preferita.');pickupDateInput.focus();return;}
+ if((method==='negozio'||method==='diretta') && !pickupTimeInput.value){alert('Indica l’orario preferito.');pickupTimeInput.focus();return;}
+ if(method==='negozio' && !isPickupDay(pickupDateInput.value)){alert('Il ritiro in negozio è disponibile dal martedì al sabato.');pickupDateInput.focus();return;}
+ if(method==='negozio' && !isPickupTime(pickupTimeInput.value)){alert('Per il ritiro scegli un orario tra le 10:00 e le 14:00 oppure tra le 17:00 e le 20:00.');pickupTimeInput.focus();return;}
+ if(method==='diretta' && !deliveryCity.value){alert('Seleziona il comune per la consegna diretta.');deliveryCity.focus();return;}
+ if(method==='spedizione'){
+  for(const id of ['shippingAddress','shippingZip','shippingCity','shippingProvince']){
+   if(!$(id).value.trim()){alert('Completa tutti i dati dell’indirizzo di spedizione.');$(id).focus();return;}
+  }
+  if(paymentMethod.value==='negozio'){alert('Per la spedizione scegli Carta di credito, PayPal o Bonifico bancario.');paymentMethod.focus();return;}
+ }
  const formData=new FormData(e.currentTarget);
  const order={
   customerName:String(formData.get('customerName')||'').trim(),
   customerPhone:String(formData.get('phone')||'').trim(),
+  deliveryMethod:method,
+  deliveryCity:method==='diretta'?String(formData.get('deliveryCity')||''):'',
+  shippingAddress:method==='spedizione'?String(formData.get('shippingAddress')||'').trim():'',
+  shippingZip:method==='spedizione'?String(formData.get('shippingZip')||'').trim():'',
+  shippingCity:method==='spedizione'?String(formData.get('shippingCity')||'').trim():'',
+  shippingProvince:method==='spedizione'?String(formData.get('shippingProvince')||'').trim():'',
+  shippingExtra:method==='spedizione'?String(formData.get('shippingExtra')||'').trim():'',
+  deliveryFee:method==='diretta'?5:0,
+  shippingFeePending:method==='spedizione',
+  paymentMethod:String(formData.get('paymentMethod')||''),
   pickupDate:String(formData.get('pickupDate')||''),
   pickupTime:String(formData.get('pickupTime')||''),
   notes:String(formData.get('notes')||'').trim(),
