@@ -512,6 +512,24 @@ html,body{
 .customer-form select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
 .customer-form input:disabled,.customer-form select:disabled{background:#eee;color:#777}
 
+
+/* OVERRIDE FINALE: sfondo bianco uniforme, comprese tutte le aree foto */
+html, body, main, .welcome, .tools, .catalog, .catalog-section, .product-grid, .grid {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+}
+.product, .product-info, .photo-wrap, .product-detail-card, .product-detail-image {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+}
+.photo-wrap, .product-detail-image {
+  border-color: #FFFFFF !important;
+}
+.photo-wrap img, .product-detail-image img {
+  object-fit: contain !important;
+  object-position: center center !important;
+}
+
 </style>
 </head>
 <body>
